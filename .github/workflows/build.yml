@@ -73,10 +73,10 @@ jobs:
 
       - name: Package mod into ZIP
         run: |
-          zip -r "[CP] PinkGrass.zip" "[CP] PinkGrass"
+          zip -r "CP_PinkGrass.zip" "[CP] PinkGrass"
 
       - name: Upload Mod ZIP
         uses: actions/upload-artifact@v4
         with:
           name: PinkGrass-Android-Mod
-          path: "[CP] PinkGrass.zip"
+          path: CP_PinkGrass.zip
