@@ -1,1 +1,19 @@
 
+{
+  "Format": "2.8.0",
+  "Changes": [
+    {
+      "Action": "EditImage",
+      "Target": "TerrainFeatures/grass",
+      "FromFile": "assets/pink_tall_grass.png",
+      "PatchMode": "Replace"
+    },
+    {
+      "Action": "EditImage",
+      "Target": "Maps/spring_outdoorsTileSheet",
+      "FromFile": "assets/pink_ground_spring.png",
+      "ToArea": { "X": 0, "Y": 0, "Width": 400, "Height": 256 },
+      "PatchMode": "Overlay"
+    }
+  ]
+}
