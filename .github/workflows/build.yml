@@ -1,4 +1,4 @@
-name: Package Stardew Mod
+name: Build & Package Pink Grass Mod
 
 on:
   push:
@@ -11,6 +11,48 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Generate Pink Grass Textures
+        run: |
+          pip install pillow
+          python3 - << 'EOF'
+          import os, random
+          from PIL import Image, ImageDraw
+
+          os.makedirs("[CP] PinkGrass/assets", exist_ok=True)
+
+          # 1. Generate Tall Grass (48x80: 3 columns x 4 seasonal rows of 16x20 blades)
+          tall = Image.new("RGBA", (48, 80), (0, 0, 0, 0))
+          draw = ImageDraw.Draw(tall)
+          palettes = [
+              [(255, 140, 185, 255), (255, 182, 208, 255), (225, 100, 150, 255)], # Spring
+              [(255, 105, 165, 255), (255, 150, 190, 255), (210, 70, 130, 255)],  # Summer
+              [(245, 130, 175, 255), (255, 170, 195, 255), (200, 95, 140, 255)],  # Fall
+              [(255, 195, 220, 255), (255, 225, 238, 255), (225, 155, 185, 255)]  # Winter/Blue
+          ]
+          random.seed(42)
+          for row in range(4):
+              for col in range(3):
+                  bx, by = col * 16, row * 20
+                  colors = palettes[row]
+                  for i in range(6):
+                      x = bx + 2 + i * 2
+                      h = random.randint(10, 17)
+                      tip = x + random.randint(-2, 2)
+                      draw.line([(x, by + 19), (tip, by + 20 - h)], fill=colors[i % 3], width=2)
+          tall.save("[CP] PinkGrass/assets/pink_tall_grass.png")
+
+          # 2. Generate Ground Grass Overlay (400x256 pastel pink grass turf)
+          ground = Image.new("RGBA", (400, 256), (255, 175, 205, 210))
+          gdraw = ImageDraw.Draw(ground)
+          for _ in range(1200):
+              gx = random.randint(0, 398)
+              gy = random.randint(0, 254)
+              shade = random.choice([(255, 145, 185, 230), (255, 200, 220, 230)])
+              gdraw.point((gx, gy), fill=shade)
+              gdraw.point((gx, gy + 1), fill=shade)
+          ground.save("[CP] PinkGrass/assets/pink_ground_spring.png")
+          EOF
 
       - name: Validate JSON files
         run: |
