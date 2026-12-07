@@ -12,6 +12,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Organize Mod Folder
+        run: |
+          mkdir -p "[CP] PinkGrass/assets"
+          MANIFEST=$(find . -maxdepth 3 -name "manifest.json" | head -n 1)
+          CONTENT=$(find . -maxdepth 3 -name "content.json" | head -n 1)
+          if [ -z "$MANIFEST" ] || [ -z "$CONTENT" ]; then
+            echo "Error: manifest.json or content.json not found in repository!"
+            exit 1
+          fi
+          [ "$MANIFEST" != "./[CP] PinkGrass/manifest.json" ] && cp "$MANIFEST" "[CP] PinkGrass/manifest.json"
+          [ "$CONTENT" != "./[CP] PinkGrass/content.json" ] && cp "$CONTENT" "[CP] PinkGrass/content.json"
+
       - name: Generate Pink Grass Textures
         run: |
           pip install pillow
