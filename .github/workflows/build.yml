@@ -1,1 +1,28 @@
+name: Package Stardew Mod
 
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool "[CP] PinkGrass/manifest.json" > /dev/null
+          python3 -m json.tool "[CP] PinkGrass/content.json" > /dev/null
+
+      - name: Package mod into ZIP
+        run: |
+          zip -r "[CP] PinkGrass.zip" "[CP] PinkGrass"
+
+      - name: Upload Mod ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: PinkGrass-Android-Mod
+          path: "[CP] PinkGrass.zip"
