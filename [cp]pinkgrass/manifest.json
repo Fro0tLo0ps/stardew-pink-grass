@@ -1,1 +1,11 @@
 
+{
+  "Name": "Pink Grass",
+  "Author": "Fro0tLo0ps",
+  "Version": "1.0.0",
+  "Description": "Turns Stardew Valley grass pink.",
+  "UniqueID": "YourName.PinkGrass",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  }
+}
